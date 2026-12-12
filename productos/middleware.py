@@ -26,7 +26,7 @@ class TokenApiMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        if request.path.startswith('/api/') and request.method != 'GET':
+        if request.path.startswith('/api/') and request.path != '/api/login/' and request.method != 'GET':
             token = request.headers.get('Authorization')
             if token != f'Token {settings.API_TOKEN}':
                 return JsonResponse({'error': 'No autorizado'}, status=401)

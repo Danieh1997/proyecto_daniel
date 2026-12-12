@@ -1,5 +1,6 @@
 import json
-
+from django.conf import settings
+from django.contrib.auth import authenticate
 from django.core.exceptions import ValidationError
 from django.http import JsonResponse
 from django.shortcuts import render
@@ -93,3 +94,16 @@ def detalle_producto(request, id):
         return JsonResponse({'errores': e.message_dict}, status=400)
     producto.save()
     return JsonResponse(producto_a_dict(producto))
+@csrf_exempt
+@require_http_methods(['POST'])
+def login_api(request):
+    datos = leer_json(request)
+    if datos is None:
+        return JsonResponse({'error': 'JSON no válido'}, status=400)
+
+    usuario = authenticate(username=datos.get('username'),
+                           password=datos.get('password'))
+    if usuario is None:
+        return JsonResponse({'error': 'Usuario o contraseña incorrectos'}, status=401)
+
+    return JsonResponse({'token': settings.API_TOKEN, 'usuario': usuario.username})
