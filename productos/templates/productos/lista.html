@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Productos</title>
+</head>
+<body>
+  <h1>Productos</h1>
+  <ul>
+    {% for p in productos %}
+      <li>{{ p.nombre }} — {{ p.precio }} € (stock: {{ p.stock }})</li>
+    {% empty %}
+      <li>Todavía no hay productos.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
